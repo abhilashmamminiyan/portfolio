@@ -86,6 +86,112 @@ function App() {
 
   // Selected experience in VS Code timeline panel
   const [selectedExpId, setSelectedExpId] = useState(1);
+  const [selectedFileIdx, setSelectedFileIdx] = useState(0);
+
+  const getCommitFiles = (itemId) => {
+    if (itemId === 1) {
+      return [
+        {
+          name: "lib/blocs/state_management.dart",
+          status: "M",
+          additions: 12,
+          deletions: 2,
+          diff: [
+            "- // Todo: implement custom state logic",
+            "+ import 'package:flutter_bloc/flutter_bloc.dart';",
+            "+ ",
+            "+ class AppBloc extends Bloc<AppEvent, AppState> {",
+            "+   AppBloc() : super(InitialState()) {",
+            "+     // Implemented clean Bloc patterns to maintain predictable UI states",
+            "+     on<FetchDataEvent>((event, emit) => emit(LoadedState()));",
+            "+   }",
+            "+ }"
+          ]
+        },
+        {
+          name: "lib/services/nestjs_api_client.dart",
+          status: "M",
+          additions: 8,
+          deletions: 0,
+          diff: [
+            "+ import 'package:http/http.dart' as http;",
+            "+ ",
+            "+ class NestAPIClient {",
+            "+   // Integrated NestJS and Node.js REST APIs with secure OAuth2 session handling",
+            "+   Future<Response> fetchUserProfile(String token) async {",
+            "+     return await http.get(Uri.parse('$baseUrl/profile'), headers: {",
+            "+       'Authorization': 'Bearer $token'",
+            "+     });",
+            "+   }",
+            "+ }"
+          ]
+        },
+        {
+          name: "lib/utils/performance.dart",
+          status: "M",
+          additions: 5,
+          deletions: 1,
+          diff: [
+            "- // Default mobile assets loader",
+            "+ // Optimized assets cache loading for lower memory footprint",
+            "+ void initializePerformanceMonitoring() {",
+            "+   assert(99.9 == percentageOfCrashFreeSessions);",
+            "+ }"
+          ]
+        }
+      ];
+    } else {
+      return [
+        {
+          name: "src/components/NextjsDashboard.jsx",
+          status: "A",
+          additions: 25,
+          deletions: 0,
+          diff: [
+            "+ import { NextPage } from 'next';",
+            "+ import React from 'react';",
+            "+ ",
+            "+ // Built fullstack dashboard displaying Next.js and NestJS backend outputs",
+            "+ const Dashboard: NextPage = () => {",
+            "+   return <div>Next.js Relational Schema View</div>;",
+            "+ };",
+            "+ export default Dashboard;"
+          ]
+        },
+        {
+          name: "db/migrations/postgres_schema.sql",
+          status: "A",
+          additions: 15,
+          deletions: 0,
+          diff: [
+            "+ CREATE TABLE users (",
+            "+   id SERIAL PRIMARY KEY,",
+            "+   username VARCHAR(50) NOT NULL UNIQUE,",
+            "+   // Designed relational database schemas in Postgres",
+            "+   created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP",
+            "+ );"
+          ]
+        },
+        {
+          name: "docker/deployment/docker-compose.yml",
+          status: "A",
+          additions: 10,
+          deletions: 0,
+          diff: [
+            "+ version: '3.8'",
+            "+ services:",
+            "+   api:",
+            "+     # Virtualized container orchestration setup inside Docker",
+            "+     image: nestjs-api-demo:latest",
+            "+     ports:",
+            "+       - \"3000:3000\"",
+            "+     environment:",
+            "+       - AWS_DEPLOYMENT=true"
+          ]
+        }
+      ];
+    }
+  };
 
   const terminalScript = [
     { type: 'input', text: 'cat abhilasham.json' },
@@ -480,7 +586,7 @@ function App() {
                     <tr 
                       key={item.id} 
                       className={`gitgraph-row ${isSelected ? 'selected' : ''}`}
-                      onClick={() => setSelectedExpId(item.id)}
+                      onClick={() => { setSelectedExpId(item.id); setSelectedFileIdx(0); }}
                     >
                       <td className="col-graph">{renderGraphSVG()}</td>
                       <td className="col-desc">
@@ -504,6 +610,8 @@ function App() {
             const hashLong = item.id === 1 
               ? 'kieb0t1d7f8365ab75e09f83a218f2d57c2bc38e' 
               : 'upc0de283726ab78f2d37c8932ef29d6728bc392';
+
+            const files = getCommitFiles(item.id);
             
             return (
               <div key={item.id} className="gitgraph-details-panel animate-fade-in">
@@ -516,24 +624,61 @@ function App() {
                 </div>
                 
                 <div className="details-body">
-                  <div className="details-meta-grid">
-                    <div><strong>Role:</strong> {item.role}</div>
-                    <div><strong>Company:</strong> <a href={item.companyUrl} target="_blank" rel="noopener noreferrer" className="details-link">{item.company} ↗</a></div>
-                    <div><strong>Duration:</strong> {item.duration}</div>
-                    <div><strong>Author:</strong> Abhilash &lt;dev.abhilashm@gmail.com&gt;</div>
+                  <div className="details-left-panel">
+                    <div className="details-meta-grid">
+                      <div><strong>Role:</strong> {item.role}</div>
+                      <div><strong>Company:</strong> <a href={item.companyUrl} target="_blank" rel="noopener noreferrer" className="details-link">{item.company} ↗</a></div>
+                      <div><strong>Duration:</strong> {item.duration}</div>
+                      <div><strong>Author:</strong> Abhilash &lt;dev.abhilashm@gmail.com&gt;</div>
+                    </div>
+                    <div className="details-commit-msg">
+                      <strong>Message:</strong>
+                      <p className="details-summary-paragraph">{item.description}</p>
+                    </div>
                   </div>
 
-                  <div className="details-description">
-                    <div className="details-desc-title">Job Description & Achievements:</div>
-                    <div className="details-desc-content">
-                      <p className="details-summary-paragraph">{item.description}</p>
-                      <ul className="details-bullets-list">
-                        {item.bullets.map((bullet, idx) => (
-                          <li key={idx} className="details-bullet-item">
-                            <span className="git-add-sign">+</span> {bullet}
-                          </li>
+                  <div className="details-right-panel">
+                    <div className="files-changed-header">
+                      <strong>Files Changed ({files.length})</strong>
+                      <span className="files-summary-text">
+                        {files.reduce((acc, f) => acc + f.additions, 0)} additions, {files.reduce((acc, f) => acc + f.deletions, 0)} deletions
+                      </span>
+                    </div>
+
+                    <div className="files-changed-split">
+                      {/* Left side: File List */}
+                      <div className="details-file-list">
+                        {files.map((file, fIdx) => (
+                          <button
+                            key={file.name}
+                            className={`details-file-item ${selectedFileIdx === fIdx ? 'active' : ''}`}
+                            onClick={() => setSelectedFileIdx(fIdx)}
+                          >
+                            <span className={`file-icon-letter ${file.status === 'M' ? 'modified' : 'added'}`}>{file.status}</span>
+                            <span className="file-name-text">{file.name}</span>
+                          </button>
                         ))}
-                      </ul>
+                      </div>
+
+                      {/* Right side: Selected File Diff */}
+                      <div className="details-diff-viewer">
+                        <div className="diff-file-title font-mono">{files[selectedFileIdx].name}</div>
+                        <div className="diff-lines-container">
+                          {files[selectedFileIdx].diff.map((line, lIdx) => {
+                            const isAdded = line.startsWith('+');
+                            const isDeleted = line.startsWith('-');
+                            const lineClass = isAdded ? 'added' : isDeleted ? 'deleted' : 'neutral';
+                            
+                            return (
+                              <div key={lIdx} className={`details-diff-line ${lineClass}`}>
+                                <span className="diff-number">{lIdx + 1}</span>
+                                <span className="diff-sign">{isAdded ? '+' : isDeleted ? '-' : ' '}</span>
+                                <span className="diff-text">{line.substring(2)}</span>
+                              </div>
+                            );
+                          })}
+                        </div>
+                      </div>
                     </div>
                   </div>
                 </div>
