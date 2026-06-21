@@ -82,24 +82,45 @@ function App() {
 
   // Terminal Typing Simulation State
   const [terminalLines, setTerminalLines] = useState([]);
-  const terminalEndRef = useRef(null);
+  const terminalBodyRef = useRef(null);
+
+  // Selected experience in VS Code timeline panel
+  const [selectedExpId, setSelectedExpId] = useState(1);
 
   const terminalScript = [
-    { type: 'input', text: 'curl -s https://api.abhilasham.dev/about' },
-    { type: 'output', text: JSON.stringify({
-      name: "Abhilash",
-      status: "Application Developer @ Kiebot",
-      experience: "6 months Flutter developer, 6 months MERN Stack student",
-      ambition: "DevOps Engineer in the AI Era"
-    }, null, 2) },
+    { type: 'input', text: 'cat abhilasham.json' },
+    { type: 'output', render: () => (
+      <div className="term-json">
+        <span className="term-brace">{'{'}</span>
+        <div className="term-indent">
+          <span className="term-key">"name"</span>: <span className="term-val">"Abhilash"</span>,
+          <br />
+          <span className="term-key">"role"</span>: <span className="term-val">"Flutter Developer @ Kiebot"</span>,
+          <br />
+          <span className="term-key">"training"</span>: <span className="term-val">"MERN Stack @ Upcode"</span>,
+          <br />
+          <span className="term-key">"status"</span>: <span className="term-val">"Active Application Builder"</span>
+        </div>
+        <span className="term-brace">{'}'}</span>
+      </div>
+    ) },
     { type: 'input', text: 'flutter doctor' },
-    { type: 'output', text: `[✓] Flutter (Channel stable, 3.22.0, production-ready)
-[✓] Android toolchain - develop for Android (Kiebot)
-[✓] Xcode - develop for iOS (Kiebot builds verified)
-[✓] VS Code - professional workspace configured` },
-    { type: 'input', text: 'cat ambition.txt' },
-    { type: 'output', text: `"Trademark: abhilasham (meaning Ambitious in Malayalam).
-Goal: Mastering DevOps pipelines (Docker, AWS SSH CLI deployment) to build resilient systems for the AI age."` }
+    { type: 'output', render: () => (
+      <div className="term-doctor">
+        <div className="term-doc-line"><span className="term-success">✓</span> Flutter (stable toolchain active)</div>
+        <div className="term-doc-line"><span className="term-success">✓</span> Android SDK - configured for Kiebot</div>
+        <div className="term-doc-line"><span className="term-success">✓</span> Xcode/iOS SDK - builds verified</div>
+        <div className="term-doc-line"><span className="term-success">✓</span> Editor integration - VS Code configured</div>
+      </div>
+    ) },
+    { type: 'input', text: 'devops --status' },
+    { type: 'output', render: () => (
+      <div className="term-devops">
+        <div className="term-dev-line"><span className="term-bullet">❯</span> Docker: Containerized microservices</div>
+        <div className="term-dev-line"><span className="term-bullet">❯</span> AWS Deployment: SSH / CLI workflow ready</div>
+        <div className="term-dev-line"><span className="term-info">ℹ</span> AI Era Goal: DevOps engineering pipelines</div>
+      </div>
+    ) }
   ];
 
   // Handle dark/light theme classes
@@ -149,7 +170,7 @@ Goal: Mastering DevOps pipelines (Docker, AWS SSH CLI deployment) to build resil
         }
       } else {
         // Print output instantly
-        setTerminalLines(prev => [...prev, { type: 'output', text: line.text }]);
+        setTerminalLines(prev => [...prev, { type: 'output', text: line.text, render: line.render }]);
         currentLine++;
         timeoutId = setTimeout(runScript, 600);
       }
@@ -162,10 +183,10 @@ Goal: Mastering DevOps pipelines (Docker, AWS SSH CLI deployment) to build resil
     };
   }, []);
 
-  // Scroll to bottom of terminal when lines update
+  // Scroll to bottom of terminal when lines update (scrolls container only, preventing window jumping)
   useEffect(() => {
-    if (terminalEndRef.current) {
-      terminalEndRef.current.scrollIntoView({ behavior: 'smooth' });
+    if (terminalBodyRef.current) {
+      terminalBodyRef.current.scrollTop = terminalBodyRef.current.scrollHeight;
     }
   }, [terminalLines]);
 
@@ -313,26 +334,30 @@ Goal: Mastering DevOps pipelines (Docker, AWS SSH CLI deployment) to build resil
               <span className="terminal-dot yellow"></span>
               <span className="terminal-dot green"></span>
             </div>
-            <div className="terminal-title">guest@abhilasham:~</div>
+            <div className="terminal-tabs">
+              <div className="terminal-tab active">
+                <span className="terminal-tab-icon">⚡</span>
+                <span className="terminal-tab-title">zsh (abhilasham)</span>
+              </div>
+            </div>
             <div></div>
           </div>
-          <div className="terminal-body">
+          <div className="terminal-body" ref={terminalBodyRef}>
             {terminalLines.map((line, idx) => (
               <div key={idx} className="terminal-line">
                 {line.type === 'input' ? (
                   <>
-                    <span className="terminal-prompt">guest@abhilasham:~$</span>
+                    <span className="terminal-prompt">~ ❯</span>
                     <span className="terminal-input">{line.text}</span>
                     {idx === terminalLines.length - 1 && <span className="cursor"></span>}
                   </>
                 ) : (
-                  <pre className={`terminal-output ${line.text.startsWith('{') ? 'accent' : ''}`}>
-                    {line.text}
-                  </pre>
+                  <div className="terminal-output">
+                    {line.render ? line.render() : <pre>{line.text}</pre>}
+                  </div>
                 )}
               </div>
             ))}
-            <div ref={terminalEndRef}></div>
           </div>
         </div>
       </section>
@@ -372,44 +397,149 @@ Goal: Mastering DevOps pipelines (Docker, AWS SSH CLI deployment) to build resil
         </div>
       </section>
 
-      {/* Experience / Timeline Section */}
+      {/* Experience / VS Code Git Graph Mockup */}
       <section id="timeline" className="section">
         <span className="section-tag">02. /experience</span>
         <h2 className="section-title">Developer Journey</h2>
 
-        <div className="timeline-container">
-          <div className="timeline-line-visual"></div>
-          
-          {experienceTimeline.map((item, index) => (
-            <div key={item.id} className={`timeline-event ${index === 0 ? 'active' : ''}`}>
-              <div className="timeline-branch-connector"></div>
-              
-              <div className="timeline-header">
-                <div className="timeline-role-container">
-                  <h3 className="timeline-role">{item.role}</h3>
-                  <a 
-                    href={item.companyUrl} 
-                    target="_blank" 
-                    rel="noopener noreferrer" 
-                    className="timeline-company"
-                    title={`Visit ${item.company}`}
-                  >
-                    {item.company}
-                  </a>
-                </div>
-                <span className="timeline-date">{item.duration}</span>
-              </div>
-
-              <div className="timeline-content-box">
-                <p className="timeline-desc">{item.description}</p>
-                <ul className="timeline-bullets">
-                  {item.bullets.map((bullet, idx) => (
-                    <li key={idx} className="timeline-bullet-item">{bullet}</li>
-                  ))}
-                </ul>
-              </div>
+        <div className="gitgraph-window">
+          {/* Header of Git Graph panel */}
+          <div className="gitgraph-header">
+            <div className="vscode-window-dots">
+              <span className="vscode-dot red"></span>
+              <span className="vscode-dot yellow"></span>
+              <span className="vscode-dot green"></span>
             </div>
-          ))}
+            <div className="gitgraph-tab">
+              <span className="gitgraph-tab-icon">📊</span>
+              <span className="gitgraph-tab-title">Git Graph</span>
+            </div>
+            <div></div>
+          </div>
+
+          {/* Git Graph Options Bar */}
+          <div className="gitgraph-options-bar">
+            <div className="opt-item"><strong>Repository:</strong> abhilasham</div>
+            <div className="opt-item"><strong>Branches:</strong> All Branches</div>
+            <div className="opt-item"><strong>Show:</strong> Commits</div>
+          </div>
+
+          {/* Table representing commits */}
+          <div className="gitgraph-table-container">
+            <table className="gitgraph-table">
+              <thead>
+                <tr>
+                  <th className="col-graph">Graph</th>
+                  <th className="col-desc">Description</th>
+                  <th className="col-hash">Commit</th>
+                  <th className="col-author">Author</th>
+                  <th className="col-date">Date</th>
+                </tr>
+              </thead>
+              <tbody>
+                {experienceTimeline.map((item) => {
+                  const isSelected = selectedExpId === item.id;
+                  
+                  // Commit details for columns
+                  const branchTag = item.id === 1 ? 'main' : 'feature/upcode-mern';
+                  const hash = item.id === 1 ? 'kieb0t1' : 'upc0de2';
+                  const subject = item.id === 1
+                    ? `feat: Application Developer at Kiebot (Flutter Android/iOS)`
+                    : `feat: Complete 6 months MERN & NestJS course at Upcode`;
+
+                  // SVG branch drawing path:
+                  // For Kiebot (ID 1): Active commit on 'main' branch (blue).
+                  // For Upcode (ID 2): Trainee commit on 'feature/upcode-mern' branch (orange) branching from main.
+                  const renderGraphSVG = () => {
+                    if (item.id === 1) {
+                      return (
+                        <svg className="graph-svg" viewBox="0 0 60 40">
+                          {/* main branch line blue */}
+                          <line x1="20" y1="0" x2="20" y2="40" stroke="var(--accent)" strokeWidth="3" />
+                          {/* commit circle */}
+                          <circle cx="20" cy="20" r="6" fill="#10b981" stroke="#090d16" strokeWidth="2" />
+                          <circle cx="20" cy="20" r="2" fill="#fff" />
+                        </svg>
+                      );
+                    } else {
+                      return (
+                        <svg className="graph-svg" viewBox="0 0 60 40">
+                          {/* main branch line blue */}
+                          <line x1="20" y1="0" x2="20" y2="40" stroke="var(--accent)" strokeWidth="3" />
+                          {/* feature branch line orange */}
+                          <path d="M 20 0 Q 40 20 40 40" fill="none" stroke="#f59e0b" strokeWidth="3" />
+                          {/* commit circle on feature branch */}
+                          <circle cx="30" cy="20" r="6" fill="#f59e0b" stroke="#090d16" strokeWidth="2" />
+                          <circle cx="30" cy="20" r="2" fill="#fff" />
+                        </svg>
+                      );
+                    }
+                  };
+
+                  return (
+                    <tr 
+                      key={item.id} 
+                      className={`gitgraph-row ${isSelected ? 'selected' : ''}`}
+                      onClick={() => setSelectedExpId(item.id)}
+                    >
+                      <td className="col-graph">{renderGraphSVG()}</td>
+                      <td className="col-desc">
+                        <span className={`branch-badge ${item.id === 1 ? 'main' : 'feature'}`}>{branchTag}</span>
+                        <span className="commit-subject">{subject}</span>
+                      </td>
+                      <td className="col-hash font-mono">{hash}</td>
+                      <td className="col-author">Abhilash &lt;dev.abhilashm@gmail.com&gt;</td>
+                      <td className="col-date font-mono">{item.duration}</td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+
+          {/* Commit Details Drawer at bottom */}
+          {experienceTimeline.map((item) => {
+            if (item.id !== selectedExpId) return null;
+            
+            const hashLong = item.id === 1 
+              ? 'kieb0t1d7f8365ab75e09f83a218f2d57c2bc38e' 
+              : 'upc0de283726ab78f2d37c8932ef29d6728bc392';
+            
+            return (
+              <div key={item.id} className="gitgraph-details-panel animate-fade-in">
+                <div className="details-header">
+                  <div className="details-summary">
+                    <span className="details-icon">ℹ</span>
+                    <strong>Commit Details</strong>
+                  </div>
+                  <span className="details-hash font-mono">{hashLong}</span>
+                </div>
+                
+                <div className="details-body">
+                  <div className="details-meta-grid">
+                    <div><strong>Role:</strong> {item.role}</div>
+                    <div><strong>Company:</strong> <a href={item.companyUrl} target="_blank" rel="noopener noreferrer" className="details-link">{item.company} ↗</a></div>
+                    <div><strong>Duration:</strong> {item.duration}</div>
+                    <div><strong>Author:</strong> Abhilash &lt;dev.abhilashm@gmail.com&gt;</div>
+                  </div>
+
+                  <div className="details-description">
+                    <div className="details-desc-title">Job Description & Achievements:</div>
+                    <div className="details-desc-content">
+                      <p className="details-summary-paragraph">{item.description}</p>
+                      <ul className="details-bullets-list">
+                        {item.bullets.map((bullet, idx) => (
+                          <li key={idx} className="details-bullet-item">
+                            <span className="git-add-sign">+</span> {bullet}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            );
+          })}
         </div>
       </section>
 
