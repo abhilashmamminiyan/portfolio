@@ -6,8 +6,8 @@ export const portfolioData = {
     brandName: "abhilasham",
     tagline: "Ambitious",
     email: "dev.abhilashm@gmail.com",
-    github: "https://github.com/abhilash-m", // User can customize in this file
-    linkedin: "https://linkedin.com/in/abhilash-m",
+    github: "https://github.com/abhilashmamminiyan", // User can customize in this file
+    linkedin: "https://www.linkedin.com/in/abhilash-mamminiyan",
     twitter: "https://twitter.com/abhilash_m",
     resumeUrl: "#", // Add resume download link here
     currentTitle: "Application Developer at Kiebot",
@@ -148,8 +148,8 @@ export const portfolioData = {
       description: "A highly-responsive, clean-architecture cross-platform application built for enterprise clients at Kiebot, featuring smooth state transitions, local storage, and secure authentication.",
       category: "mobile",
       tech: ["Flutter", "Dart", "Bloc", "REST API", "Postman"],
-      githubUrl: "https://github.com/abhilash-m/kiebot-flutter-client",
-      demoUrl: "https://github.com/abhilash-m/kiebot-flutter-client#demo",
+      githubUrl: "https://github.com/abhilashmamminiyan/kiebot-flutter-client",
+      demoUrl: "https://github.com/abhilashmamminiyan/kiebot-flutter-client#demo",
       featured: true,
       highlights: [
         "State management using Bloc for predictable UI states",
@@ -163,7 +163,7 @@ export const portfolioData = {
       description: "A highly-scalable RESTful backend designed during training at Upcode Software Labs, serving high throughput requests using NestJS, PostgreSQL, TypeORM, and Redis caching.",
       category: "web",
       tech: ["NestJS", "TypeScript", "PostgreSQL", "TypeORM", "Docker"],
-      githubUrl: "https://github.com/abhilash-m/nestjs-postgres-api",
+      githubUrl: "https://github.com/abhilashmamminiyan/nestjs-postgres-api",
       demoUrl: "https://nestjs-api-demo.abhilasham.dev",
       featured: true,
       highlights: [
@@ -178,7 +178,7 @@ export const portfolioData = {
       description: "A developer analytics tool with dynamic server-side rendering, featuring live metrics, dark mode glassmorphic UI, and complex charts showcasing developer efficiency.",
       category: "web",
       tech: ["Next.js", "React", "Tailwind CSS", "Recharts", "MongoDB"],
-      githubUrl: "https://github.com/abhilash-m/next-dev-dashboard",
+      githubUrl: "https://github.com/abhilashmamminiyan/next-dev-dashboard",
       demoUrl: "https://dashboard.abhilasham.dev",
       featured: false,
       highlights: [
@@ -193,8 +193,8 @@ export const portfolioData = {
       description: "A collection of scripts and infrastructure-as-code setups for deploying containerized microservices to AWS EC2 using AWS CLI and SSH, complete with reverse proxying via Nginx.",
       category: "devops",
       tech: ["Docker", "AWS CLI", "Nginx", "Bash Scripting", "GitHub Actions"],
-      githubUrl: "https://github.com/abhilash-m/docker-aws-deployment",
-      demoUrl: "https://github.com/abhilash-m/docker-aws-deployment#guide",
+      githubUrl: "https://github.com/abhilashmamminiyan/docker-aws-deployment",
+      demoUrl: "https://github.com/abhilashmamminiyan/docker-aws-deployment#guide",
       featured: true,
       highlights: [
         "Configured secure AWS SSH CLI scripts to run deployments inside CI/CD",
