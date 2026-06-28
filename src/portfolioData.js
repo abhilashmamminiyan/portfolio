@@ -3,8 +3,8 @@
 export const portfolioData = {
   personalInfo: {
     name: "Abhilash",
-    brandName: "abhilasham",
-    tagline: "Ambitious",
+    brandName: "Sugborg",
+    tagline: "Where ambitious design meets backend logic.",
     email: "dev.abhilashm@gmail.com",
     github: "https://github.com/abhilashmamminiyan", // User can customize in this file
     linkedin: "https://www.linkedin.com/in/abhilash-mamminiyan",
@@ -141,66 +141,5 @@ export const portfolioData = {
     ]
   },
 
-  projects: [
-    {
-      id: 1,
-      title: "Kiebot Flutter Mobile Client",
-      description: "A highly-responsive, clean-architecture cross-platform application built for enterprise clients at Kiebot, featuring smooth state transitions, local storage, and secure authentication.",
-      category: "mobile",
-      tech: ["Flutter", "Dart", "Bloc", "REST API", "Postman"],
-      githubUrl: "https://github.com/abhilashmamminiyan/kiebot-flutter-client",
-      demoUrl: "https://github.com/abhilashmamminiyan/kiebot-flutter-client#demo",
-      featured: true,
-      highlights: [
-        "State management using Bloc for predictable UI states",
-        "OAuth2 secure session handling & local encrypted tokens",
-        "99.9% crash-free sessions achieved by rigorous API exception handling"
-      ]
-    },
-    {
-      id: 2,
-      title: "NestJS Postgres Microservices API",
-      description: "A highly-scalable RESTful backend designed during training at Upcode Software Labs, serving high throughput requests using NestJS, PostgreSQL, TypeORM, and Redis caching.",
-      category: "web",
-      tech: ["NestJS", "TypeScript", "PostgreSQL", "TypeORM", "Docker"],
-      githubUrl: "https://github.com/abhilashmamminiyan/nestjs-postgres-api",
-      demoUrl: "https://nestjs-api-demo.abhilasham.dev",
-      featured: true,
-      highlights: [
-        "JWT Authentication and Role-based Access Control (RBAC)",
-        "Dockerized environment variables and database migrations setup",
-        "Integrated Swagger documentation and automated Postman test collections"
-      ]
-    },
-    {
-      id: 3,
-      title: "Next.js 14 Developer Dashboard",
-      description: "A developer analytics tool with dynamic server-side rendering, featuring live metrics, dark mode glassmorphic UI, and complex charts showcasing developer efficiency.",
-      category: "web",
-      tech: ["Next.js", "React", "Tailwind CSS", "Recharts", "MongoDB"],
-      githubUrl: "https://github.com/abhilashmamminiyan/next-dev-dashboard",
-      demoUrl: "https://dashboard.abhilasham.dev",
-      featured: false,
-      highlights: [
-        "Utilized Next.js App Router and Server Components for optimal performance",
-        "Connected to MongoDB Atlas with serverless database connection pooling",
-        "Dynamic dark mode theme matching dashboard styling"
-      ]
-    },
-    {
-      id: 4,
-      title: "Dockerized AWS SSH Deployment Flow",
-      description: "A collection of scripts and infrastructure-as-code setups for deploying containerized microservices to AWS EC2 using AWS CLI and SSH, complete with reverse proxying via Nginx.",
-      category: "devops",
-      tech: ["Docker", "AWS CLI", "Nginx", "Bash Scripting", "GitHub Actions"],
-      githubUrl: "https://github.com/abhilashmamminiyan/docker-aws-deployment",
-      demoUrl: "https://github.com/abhilashmamminiyan/docker-aws-deployment#guide",
-      featured: true,
-      highlights: [
-        "Configured secure AWS SSH CLI scripts to run deployments inside CI/CD",
-        "Nginx container reverse-proxy with automated Let's Encrypt SSL renewal",
-        "Zero-downtime deployment script utilizing Docker Compose health checks"
-      ]
-    }
-  ]
+  projects: []
 };

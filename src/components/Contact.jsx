@@ -53,7 +53,7 @@ export const Contact = ({ personalInfo }) => {
           email: formState.email,
           subject: formState.subject || "Collaboration Request",
           message: formState.message,
-          _autoresponse: `Hi ${formState.name},\n\nThank you for reaching out! I have received your message regarding "${formState.subject}".\n\nAs an ambitious developer, I will review your details and get back to you as soon as possible.\n\nBest regards,\nAbhilash (abhilasham)\ndev.abhilashm@gmail.com`
+          _autoresponse: `Hi ${formState.name},\n\nThank you for reaching out! I have received your message regarding "${formState.subject}".\n\nAs an ambitious developer, I will review your details and get back to you as soon as possible.\n\nBest regards,\nAbhilash (Sugborg)\ndev.abhilashm@gmail.com`
         })
       });
 

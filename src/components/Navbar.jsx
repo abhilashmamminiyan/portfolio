@@ -1,13 +1,15 @@
 // src/components/Navbar.jsx
 import { Sun, Moon, Menu, X } from 'lucide-react';
 
+import logoImg from '../assets/logo.png';
+
 export const Navbar = ({ theme, toggleTheme, mobileMenuOpen, setMobileMenuOpen, personalInfo }) => {
   return (
     <nav className="navbar">
       <div className="nav-container">
-        <a href="#home" className="nav-logo">
-          <span className="nav-logo-accent">{personalInfo.brandName}</span>
-          <span className="nav-logo-mono">{personalInfo.tagline}</span>
+        <a href="#home" className="nav-logo" style={{ display: 'flex', alignItems: 'center' }}>
+          <img src={logoImg} alt="Sugborg Logo" style={{ height: '32px', width: '32px', borderRadius: '50%', objectFit: 'cover', border: '1.5px solid var(--border-color)' }} />
+          <span className="nav-logo-accent" style={{ marginLeft: '10px' }}>{personalInfo.brandName}</span>
         </a>
 
         <ul className={`nav-menu ${mobileMenuOpen ? 'mobile-open' : ''}`}>

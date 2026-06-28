@@ -39,7 +39,7 @@ const LinkedinIcon = ({ size = 20, ...props }) => (
 );
 
 const terminalScript = [
-  { type: 'input', text: 'cat abhilasham.json' },
+  { type: 'input', text: 'cat sugborg.json' },
   { type: 'output', render: () => (
     <div className="term-json font-mono">
       <span className="term-brace">{'{'}</span>
@@ -194,7 +194,7 @@ export const Hero = ({ personalInfo, heroRoles }) => {
               <div className="terminal-tabs">
                 <div className="terminal-tab active">
                   <span className="terminal-tab-icon">⚡</span>
-                  <span className="terminal-tab-title">zsh (abhilasham)</span>
+                  <span className="terminal-tab-title">zsh (sugborg)</span>
                 </div>
               </div>
               <div></div>
