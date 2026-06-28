@@ -1,7 +1,7 @@
 // src/components/Hero.jsx
 import { useEffect, useState, useRef } from 'react';
 import { Mail, ArrowRight } from 'lucide-react';
-import { StackVisualizer } from './StackVisualizer';
+import { CareerTimeline } from './CareerTimeline';
 
 // Custom SVG Icons for Brands
 const GithubIcon = ({ size = 20, ...props }) => (
@@ -221,13 +221,13 @@ export const Hero = ({ personalInfo, heroRoles }) => {
         </div>
       </div>
 
-      {/* Embedded Stack Visualizer as the main visual transition section */}
+      {/* Embedded Career Timeline as the main visual transition section */}
       <div className="hero-stack-visualizer-divider">
         <div className="divider-content">
-          <h2 className="divider-title">Interactive Application Stack</h2>
-          <p className="divider-subtitle">An end-to-end perspective on how I build modern digital products</p>
+          <h2 className="divider-title">Professional Journey</h2>
+          <p className="divider-subtitle">Tracing my evolution from MERN stack developer to DevOps and cloud administration</p>
         </div>
-        <StackVisualizer />
+        <CareerTimeline />
       </div>
     </section>
   );
