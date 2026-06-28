@@ -1,7 +1,6 @@
 // src/components/Hero.jsx
 import { useEffect, useState, useRef } from 'react';
 import { Mail, ArrowRight } from 'lucide-react';
-import { CareerTimeline } from './CareerTimeline';
 
 // Custom SVG Icons for Brands
 const GithubIcon = ({ size = 20, ...props }) => (
@@ -221,14 +220,6 @@ export const Hero = ({ personalInfo, heroRoles }) => {
         </div>
       </div>
 
-      {/* Embedded Career Timeline as the main visual transition section */}
-      <div className="hero-stack-visualizer-divider">
-        <div className="divider-content">
-          <h2 className="divider-title">Professional Journey</h2>
-          <p className="divider-subtitle">Tracing my evolution from MERN stack developer to DevOps and cloud administration</p>
-        </div>
-        <CareerTimeline />
-      </div>
     </section>
   );
 };

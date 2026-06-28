@@ -12,7 +12,7 @@ export const Navbar = ({ theme, toggleTheme, mobileMenuOpen, setMobileMenuOpen, 
 
         <ul className={`nav-menu ${mobileMenuOpen ? 'mobile-open' : ''}`}>
           <li><a href="#about" className="nav-link" onClick={() => setMobileMenuOpen(false)}>01. /about</a></li>
-          <li><a href="#timeline" className="nav-link" onClick={() => setMobileMenuOpen(false)}>02. /experience</a></li>
+          <li><a href="#experience" className="nav-link" onClick={() => setMobileMenuOpen(false)}>02. /experience</a></li>
           <li><a href="#skills" className="nav-link" onClick={() => setMobileMenuOpen(false)}>03. /skills</a></li>
           <li><a href="#projects" className="nav-link" onClick={() => setMobileMenuOpen(false)}>04. /projects</a></li>
           <li><a href="#contact" className="nav-link" onClick={() => setMobileMenuOpen(false)}>05. /contact</a></li>
