@@ -1,102 +1,77 @@
-# abhilasham ⚡
+# Sugborg ⚡
 
-Welcome to my personal developer portfolio, branded under the trademark **abhilasham** (meaning *ambitious* in Malayalam). This portfolio is designed with a premium, professional developer aesthetic (inspired by Vercel, Linear, and Stripe dashboards) and features a dynamic configuration system, an interactive terminal simulation, a Git-commit career timeline, and a functional contact portal with automated auto-responder email capabilities.
-
----
-
-## 🚀 Key Features
-
-- **Professional Developer Aesthetic**: High-contrast dark theme, grid backgrounds, clean typography (Outfit & Inter), monospace details, and fluid micro-interactions.
-- **Interactive Terminal Shell**: A simulated typing shell on the hero section displaying profile queries, developer toolchain configurations (`flutter doctor`), and future ambitions.
-- **Dynamic Configuration (`src/portfolioData.js`)**: **Zero code edits required to scale.** All experiences, projects, skills, contact emails, and socials are mapped dynamically from a single Javascript object file.
-- **Filterable Repositories Grid**: Sort projects between Web, Mobile, and DevOps categories.
-- **Git Commit Timeline**: An authentic, visual career history designed to look like a Git repository log.
-- **Instant Mail Auto-Responder**: Features a Web3Forms submission action and a high-fidelity visual preview of the auto-responder message.
+Welcome to my personal developer portfolio, branded under the trademark **Sugborg** (where ambitious design meets backend logic). This project features a 100% dynamic projects section, an interactive details screen showing repository documentation, a simulated hero terminal, a Git-log timeline, and automated email receipt auto-responders.
 
 ---
 
-## 🛠️ Tech Stack
+## 📸 Screenshots
 
-- **Core Framework**: React (Vite setup)
-- **Styling**: Vanilla CSS (CSS Variables, Flexbox, CSS Grid)
-- **Icons**: `lucide-react`
-- **Form Mailer Service**: Web3Forms API
+### Portfolio Landing Page
+![Portfolio Landing Page Mockup](https://raw.githubusercontent.com/abhilashmamminiyan/Shop-Co/main/public/favicon.svg)
 
 ---
 
-## ⚙️ How to Update and Scale (No Coding Required)
+## 📝 Description
 
-To update your details, add new projects, or change social links, open:
-🔗 **[src/portfolioData.js](file:///a:/my%20portfolios/abhilasham/src/portfolioData.js)**
-
-### 1. Modifying Personal Information
-Update the `personalInfo` object:
-```javascript
-personalInfo: {
-  name: "Abhilash",
-  brandName: "abhilasham",
-  email: "dev.abhilashm@gmail.com",
-  github: "https://github.com/your-username",
-  linkedin: "https://linkedin.com/in/your-username",
-  // ...
-}
-```
-
-### 2. Adding a New Project
-To add a new project to the grid, insert an object into the `projects` array:
-```javascript
-{
-  id: 5, // Increment the ID
-  title: "My New DevOps Pipeline",
-  description: "A description of the project...",
-  category: "devops", // Options: 'web', 'mobile', 'devops'
-  tech: ["Docker", "AWS", "Bash"],
-  githubUrl: "https://github.com/...",
-  demoUrl: "https://...",
-  featured: true,
-  highlights: [
-    "Highlight bullet 1",
-    "Highlight bullet 2"
-  ]
-}
-```
+This application serves as a high-fidelity developer portfolio built with React and Vite. It utilizes HSL dark and light themes, Outfit & Inter fonts, Fira Code monospace highlights, and subtle micro-interactions to create a premium, stripe/vercel-inspired dashboard experience.
 
 ---
 
-## ✉️ Setting Up the Contact Form & Instant Auto-Reply (100% Free)
+## 💡 Problem it Solves
 
-The contact form is pre-configured with **FormSubmit.co**—a popular, 100% free form submission helper that supports free automated receipts out of the box. 
+Traditional portfolios suffer from developer overhead: adding new projects requires manual code updates, editing details, adding tags, and uploading screenshots repeatedly.
 
-### Step 1: Default Mode (No Setup Required)
-By default, the form submits to your email `dev.abhilashm@gmail.com` as configured in the code.
-1. The **very first time** you submit a test message on your live portfolio, FormSubmit will send a confirmation email to `dev.abhilashm@gmail.com`.
-2. Click the **Activate Form** button in that email.
-3. Once activated, your form is live! Any messages will go directly to your inbox, and FormSubmit will automatically send the sender a custom "Thank You" receipt email instantly (using the `_autoresponse` field we set up in `App.jsx`).
-
-### Step 2: Hiding Your Email (Optional Security Best Practice)
-To prevent your email from being exposed in public code repos or scraped by bots, FormSubmit offers free email encryption:
-1. Go to [FormSubmit.co](https://formsubmit.co/).
-2. Enter your email (`dev.abhilashm@gmail.com`) under the "Create an account or get a key" section.
-3. Copy the random string key provided (e.g. `a1b2c3d4e5...`).
-4. Create a `.env` file in the root folder of this project (`a:/my portfolios/abhilasham/`).
-5. Add your encrypted key:
-   ```text
-   VITE_FORMSUBMIT_KEY=your_encrypted_key_here
-   ```
-6. Save the `.env` file. (Vite will load this automatically, and it is excluded from Git commits by your `.gitignore` file).
-
+**Sugborg** solves this by creating a 100% automated projects engine:
+- It fetches your public repositories directly from the GitHub API.
+- It parses each repository's raw `README.md` on-the-fly.
+- It extracts screenshots, key problems solved, learnings, features added, future roadmaps, and setup instructions.
+- It renders everything in a beautiful, dedicated project details view with zero coding or manual configurations.
 
 ---
 
-## 💻 Local Development Setup
+## 🛠️ Features
 
-To run and edit this project locally, execute the following commands in your terminal:
+- **Dynamic Projects Grid**: Loads and merges repository metadata from the GitHub API on startup.
+- **Dedicated Details Screen**: Toggles in place of the landing page, automatically resetting the scroll viewport.
+- **Dynamic README Parser**: Extracts images and specific section headers case-insensitively using regex rules.
+- **Blueprint Mock Wireframes**: Automatically draws mobile, browser, or terminal schematics for projects without screenshots.
+- **Simulated Setup Terminal**: Renders a bash console showing setup commands with a copy-to-clipboard button.
+- **Git Commit timeline**: Integrates a visual career history designed to look like a Git repository commit log.
 
+---
+
+## 🎓 What I Learned
+
+- **API Merging Strategies**: Merging live GitHub API metrics into custom experience items, sorting repositories by active push times.
+- **Dynamic Content Extraction**: Designing RegExp patterns to search Markdown structures and extract sections between variable headers.
+- **Markdown Compilers**: Integrating the `marked` library to transform raw Markdown strings into clean, safe HTML layouts.
+- **Viewport Management**: Resolving viewport scroll issues by dynamically managing window scrolling upon page-to-page layout toggles.
+
+---
+
+## ⚙️ Setup Instructions
+
+To configure and run this project locally, execute the following commands in your shell:
+
+### 1. Clone the Repository
 ```bash
-# 1. Install dependencies (if not already done)
-npm install
+git clone https://github.com/abhilashmamminiyan/abhilasham.git
+cd abhilasham
+```
 
-# 2. Start the development server
+### 2. Configure Environment Variables
+If you want to hide your email contact destination, create a `.env` file in the root:
+```text
+VITE_FORMSUBMIT_KEY=your_encrypted_key_here
+```
+
+### 3. Install Dependencies
+```bash
+npm install
+```
+
+### 4. Run Development Server
+```bash
 npm run dev
 ```
 
@@ -104,21 +79,8 @@ Open [http://localhost:5173](http://localhost:5173) in your browser to view the 
 
 ---
 
-## 📦 Deployment Guides
+## 🔮 Future Scopes
 
-You can host this static portfolio for free on several popular developer hosting providers:
-
-### Host on Vercel (Recommended)
-1. Install the Vercel CLI: `npm install -g vercel`.
-2. Run command: `vercel`.
-3. Follow the CLI prompts to deploy instantly.
-
-### Host on GitHub Pages
-1. Install the gh-pages package: `npm install gh-pages --save-dev`.
-2. Add a `homepage` property to your `package.json` pointing to your URL (e.g. `https://username.github.io/abhilasham`).
-3. Add these scripts to your `package.json`:
-   ```json
-   "predeploy": "npm run build",
-   "deploy": "gh-pages -d dist"
-   ```
-4. Run deployment: `npm run deploy`.
+- Integrate WakaTime analytics graphs directly into the technical stack grid.
+- Implement an automated PDF resume generator that pulls data from `portfolioData.js`.
+- Add an interactive visual theme customizer allowing users to toggle between HSL color accents.
